@@ -14,31 +14,39 @@ export const clearCart = async (userId) => {
 }
 export const addToCart = async (userId, parfumeId, quantity) => {
     if (!userId) throw createError("USER_NOT_FOUND", "userId", "невдалось отримати ID",404);
-    const basket = await cart.getCartByUser(userId);
-    if (!basket) throw createError("NOT_FOUND", "cart", "Невдалось знайти кошик", 404);
+    const basket = await cart.getCart(userId);
+    console.log("Basket",basket);
+    if(basket==[]){    
+        const createCart = await cart.createCart(userId);
+          console.log(createCart,"CreateCart");
+         const item = await cartItem.addCartItem(createCart.id, parfumeId,quantity);
+       return item;}
     const item = await cartItem.addCartItem(basket.id, parfumeId,quantity);
-    if (!item) throw createError("BAD_REQUEST", "itme", "Невдалось додати до кошика", 400);
+    if (!item) throw createError("BAD_REQUEST", "item", "Невдалось додати до кошика", 400);
     return item;
 }
 export const deleteFromCart = async (userId, cartItemId) => {
     if (!userId) throw createError("USER_NOT_FOUND", "userId", "невдалось отримати ID",404);
-    const basket = await cart.getCartByUser(userId);
-    if (!basket) throw createError("NOT_FOUND", "cart", "Невдалось знайти кошик", 404);
+    const basket = await cart.getCart(userId);
     const item = await cartItem.deleteFromCartItem(basket.id, cartItemId);
-    if (!item) throw createError("BAD_REQUEST", "itme", "Невдалось видалити з кошика", 400);
+    if (!basket) throw createError("NOT_FOUND", "cart", "Невдалось знайти кошик", 404);
+    if (!item) throw createError("BAD_REQUEST", "item", "Невдалось видалити з кошика", 400);
     return item;
 }
-export const updateQuantity = async (quantity, userId,cartItemId,parfumeId) => {
+export const updateQuantity = async (quantity,cartItemId,parfumeId,userId) => {
     if (!userId) throw createError("USER_NOT_FOUND", "userId", "невдалось отримати ID", 404);
     const parfume = await parfumes.getParfumeById(parfumeId);
+     const basket = await cart.getCart(userId);
     if (parfume.stock < quantity) {
     throw createError(
     409,
     "INSUFFICIENT_STOCK",
     `Недостатньо товару "${parfume.name}" на складі`);
+    }else if(quantity==0){
+        await cartItem.deleteFromCartItem(basket.id, cartItemId);
+        return;
     }
-    const basket = await cart.getCartByUser(userId);
-    const item = await cartItem.changeItemQuantity(quantity, cartItemId,basket.id);
+    const item = await cartItem.changeItemQuantity(quantity, cartItemId,userId);
     if (!item) throw createError("BAD_REQUEST", "itme", "Невдалось змінити кількість", 400);
     return item;
 }

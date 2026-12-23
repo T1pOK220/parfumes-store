@@ -2,17 +2,32 @@ class CartItemRepository {
     constructor(db) {
         this.db = db;
     }
-    async addCartItem(cartId,parfumeId,quanity=1) {
-        const result = this.db.query("INSERT INTO cart_items (cart_id,parume_id,quanity)VALUES($1,$2,$3) RETURNING *", [cartId, parfumeId, quanity]);
-        return result ?? null;
-    }
-    async deleteFromCartItem(cartId, cartItemId) {
-        const result = this.db.query(`DELETE FROM cart_items ci USING carts c WHERE ci.cart_id = c.id AND ci.id = $1 AND c.id = $2 RETURNING ci.*`[cartId, cartItemId]);
-        return result ?? null;
-    }
-    async changeItemQuantity(quantity,cartItemId,cartId) {
-        const result = await this.db.query(`UPDATE cart_item ci SET quantity = $1 FROM carts c WHERE ci.cart_id = $1 AND ci.id = $3 RETURNING ci.*`, [quantity,cartId, cartItemId]);
+    async addCartItem(cartId, parfumeId, quantity = 1) {
+  try {
+    const result = await this.db.query(
+      `INSERT INTO cart_items (cart_id, parfume_id, quantity)
+       VALUES ($1, $2, $3)
+       RETURNING *`,
+      [cartId, parfumeId, quantity]
+    );
+    console.log(result.rows,"ADDTOCART");
     return result.rows[0] ?? null;
+  } catch (err) {
+    console.log(err.column, err.table, err.detail);
+    throw err;
+  }
+}
+    async deleteFromCartItem(cartId, cartItemId) {
+       const result = await this.db.query(
+  `DELETE FROM cart_items WHERE id = $1 AND cart_id = $2 RETURNING *`,
+  [cartItemId, cartId]
+);
+        return result.rows ?? null;
+    }
+    async changeItemQuantity(quantity,cartItemId,userId) {
+        console.log(quantity,cartItemId,userId,"Change Params")
+        const result = await this.db.query(`UPDATE cart_items ci SET quantity = $1 FROM carts c WHERE ci.cart_id = c.id AND c.user_id = $2 AND ci.id = $3 RETURNING ci.*;`, [quantity,userId,cartItemId]);
+        return result.rows ?? null;
     }
 }
 export default CartItemRepository;

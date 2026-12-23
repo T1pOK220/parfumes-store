@@ -11,10 +11,6 @@ class OrderRepository {
     return this.db.query(sql, params);
 }
    async getAllOrdersByUser(userId) {
-    this.query( `SELECT *
-         FROM orders o
-         JOIN order_items oi ON oi.order_id = o.id
-         WHERE o.user_id = $1`,userId);
     const orders = await this.db.query(
         `SELECT *
          FROM orders o
@@ -43,15 +39,17 @@ class OrderRepository {
       }
       const quantities = new Map();
       for (const item of items) {
-        const id = item.parfume_id;
-
+        const id = item.id;
+        console.log(id,"inOrder")
         quantities.set(
             id,
             (quantities.get(id) || 0) + item.quantity
         );
       }
+         console.log(quantities,"quantities")
       const parfumeIds = [...quantities.keys()].sort((a, b) => a - b);
       const parfumes = new Map();
+      console.log(parfumeIds,"IDS")
       let sum = 0;
       for (const id of parfumeIds) {
           const { rows } = await client.query(

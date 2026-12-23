@@ -3,10 +3,10 @@ class UserRepository {
         this.db = db;
     }
     async registerUser(userData){
-        const {firstName, lastName, email, password} = userData;
+        const {first_name, last_name, email, password} = userData;
         const result = await this.db.query(
-            `INSERT INTO users (firstName, lastName, email, password) VALUES ($1, $2, $3, $4) RETURNING *`,
-            [firstName, lastName, email, password]
+            `INSERT INTO users (first_name, last_name, email, password_hash) VALUES ($1, $2, $3, $4) RETURNING *`,
+            [first_name, last_name, email, password]
         );
         return result.rows[0] ?? null;
     }
@@ -25,10 +25,10 @@ class UserRepository {
         return result.rows[0] ?? null;
     }
     async updateUser(id, userData){
-        const {firstName, lastName, email, password} = userData;
+        const {first_name, last_name, email, password_hash} = userData;
         const result = await this.db.query(
-        `UPDATE users SET firstName = COALESCE($1, firstName), lastName = COALESCE($2, lastName), email = COALESCE($3, email), password = COALESCE($4, password) WHERE id = $5 RETURNING *`,
-            [firstName, lastName, email, password, id]
+        `UPDATE users SET first_name = COALESCE($1, first_name), last_name = COALESCE($2, last_name), email = COALESCE($3, email), password_hash = COALESCE($4, password_hash) WHERE id = $5 RETURNING *`,
+            [first_name, last_name, email, password_hash, id]
         );
         return result.rows[0] ?? null;
     }

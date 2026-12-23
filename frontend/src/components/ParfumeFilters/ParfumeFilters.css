@@ -1,0 +1,49 @@
+.parfume_filters{
+    background-color: var(--color-white);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-surface);
+    display: flex;
+    flex-direction: column;
+}
+.parfume_filters ul{
+    list-style: none;
+    margin-top: var(--spacing-2);
+}
+.parfume_filters ul li{
+    margin-top: var(--spacing-2);
+}
+.option_box{
+    padding: var(--spacing-2);
+}
+.option_box h3{
+    font-size: var( --font-size-xl);
+    color: var(--color-primary);
+    font-weight: var(  --font-weight-semibold) ;
+}
+.price_input{
+    outline: none;
+    border: 1px solid var(--color-primary);
+    padding: var(--spacing-2);
+    border-radius: var(--radius-md);
+    margin-right: var(--spacing-4);
+    margin-top: var(--spacing-3);
+    width: 100%;
+}
+.apply_btn{
+    border: none;
+    padding: var(--spacing-4);
+    border-radius: var(--radius-xl);
+    color: var(--color-white);
+    font-size: var( --font-size-lg);
+    width: 100%;
+    margin-top: var(--spacing-3);
+}
+.price_inputs{
+    display: flex;
+}
+.parfume_sheet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}

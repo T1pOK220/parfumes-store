@@ -5,13 +5,6 @@ import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 dotenv.config();
 const SECRET_KEY = process.env.SECRET_KEY;
-export const login = async (email, password) => {
-    const user = await users.getUserByEmail(email);
-    if (!user) { throw createError("USER_NOT_FOUND", "email", "User not found", 404); }
-    const isPasswordValid = await bcrypt.compare(password, user.password_hash);
-    if (!isPasswordValid) { throw createError("INVALID_PASSWORD", "password", "Невірний пароль", 401); }
-    return user;
-}
 export const register = async (userData) => {
     const { email, password } = userData;
     const existingUser = await users.getUserByEmail(email);
@@ -26,16 +19,28 @@ export const getUserById = async (id) => {
     return user;
 }
 export const updateUser = async (id, userData) => {
-    const updatedUser = await users.updateUser(id, userData);
+    const {password,email,last_name,first_name}=userData;
+    if(password==null){
+         const updatedUser = await users.updateUser(id, {password_hash:password,email:email,last_name:last_name,first_name:first_name});
+            const newToken = jwt.sign({ id: updatedUser.id, email: updatedUser.email, lastName: updatedUser.lastName ,firstName: updatedUser.firstName,role: updatedUser.role}, SECRET_KEY, { expiresIn: "1h" });
+         return { user: updatedUser, token: newToken };
+    }
+    else{
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const updatedUser = await users.updateUser(id, {password_hash:hashedPassword,email:email,last_name:last_name,first_name:first_name});
     if (!updatedUser) { throw createError("USER_NOT_FOUND", "id", "User not found", 404); }
     const newToken = jwt.sign({ id: updatedUser.id, email: updatedUser.email, lastName: updatedUser.lastName ,firstName: updatedUser.firstName,role: updatedUser.role}, SECRET_KEY, { expiresIn: "1h" });
     return { user: updatedUser, token: newToken };
+    }
+   
 }
-// export const login = async (email, password) => {
-//     const user = await users.getUserByEmail(email);
-//     if (!user) { throw createError("USER_NOT_FOUND", "email", "User not found", 404); }
-//     const isPasswordValid = await bcrypt.compare(password, user.password);
-//     if (!isPasswordValid) { throw createError("INVALID_PASSWORD", "password", "Невірний пароль", 401); }
-//     const token = jwt.sign({ id: user.id, email: user.email, lastName: user.lastName ,firstName: user.firstName,role: user.role}, SECRET_KEY, { expiresIn: "1h" });
-//     return token;
-// }
+export const login = async (email, password) => {
+    const user = await users.getUserByEmail(email);
+    console.log(user);
+    console.log(email,password);
+    if (!user) { throw createError("USER_NOT_FOUND", "email", "User not found", 404); }
+    const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+    if (!isPasswordValid) { throw createError("INVALID_PASSWORD", "password", "Невірний пароль", 401); }
+    const token = jwt.sign({ id: user.id, email: user.email, last_name: user.last_name ,first_name: user.first_name,role: user.role}, SECRET_KEY, { expiresIn: "1h" });
+    return token;
+}
