@@ -1,0 +1,97 @@
+.wrapper {
+    background: url("../../assets/background_registration.png") center / cover no-repeat;
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.login {
+    background-color: var(--color-background);
+    width: 50%;
+    height: 100%;
+    padding: var(--spacing-2) var(--spacing-10);
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center;
+    align-items: center; */
+
+}
+.logo{
+    height: 100px;
+    width: 80px;
+}
+.greeting_login{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.greeting_login h2{
+    font-size: var(  --font-size-4xl);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-2);
+}
+.email_input_box{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: var(--spacing-2);
+    width: 100%;
+
+}
+.email_input_box input{
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    width: 100%;
+    padding: var(--spacing-4) var(--spacing-10);
+}
+.mail,.lock{
+    position: absolute;
+    left: 10px;
+    top: 13px;
+}
+.eye{
+    position: absolute;
+    right: 10px;
+    top: 13px;
+}
+.forgot_password{
+    text-align: end;
+    margin-top: var(--spacing-2);
+    color:var(--color-primary);
+    text-decoration: underline;
+}
+.login_form{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding: var(--spacing-4) 100px;
+}
+.login_btn{
+    border: none;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-4);
+    color: var(--color-background);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
+}
+.error{
+    color: var(--color-error);
+    font-size: 14px;
+    text-align: center;
+    margin-top: 2px;
+
+}
+.error_input{
+     background-color: transparent;
+    border: 2px solid var(--color-error);
+    border-radius: var(--radius-md);
+    width: 100%;
+    padding: var(--spacing-4) var(--spacing-10);
+}

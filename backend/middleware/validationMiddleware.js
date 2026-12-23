@@ -7,7 +7,7 @@ export const validationMiddleware = (schema) => (req, res, next) => {
     field: i.path.join("."),   
     message: i.message,
   }));
-        throw createError("VALIDATION","validation","Невірний формат данних",400,details);
+        throw createError("VALIDATION","validation","Невірний формат даних",400,details);
     }
 
     req.body = result.data;

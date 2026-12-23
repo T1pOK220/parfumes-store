@@ -105,7 +105,6 @@ export async function fetchWithResilience(
         throw error;
       }
 
-      // Повторюємо мережеву помилку, поки є спроби.
       if (attempt >= retries) {
         throw error;
       }
@@ -115,8 +114,7 @@ export async function fetchWithResilience(
     }
 
       clearTimeout(timeout);
-      
-      // Повторюємо запит після 429 з урахуванням Retry-After.
+    
       if (response.status === 429) {
           if (attempt >= retries) {
               return response;
@@ -127,7 +125,6 @@ export async function fetchWithResilience(
           continue;
       }
 
-    // Повторюємо запит лише при помилках 5xx.
     if (response.status >= 500 && response.status <= 599) {
       if (attempt >= retries) {
         return response;

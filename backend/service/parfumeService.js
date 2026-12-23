@@ -189,3 +189,7 @@ export const getUniqueValue = async ()=>{
   if(!brands||!volumes||!categories||!genders||!max||!min)throw createError("BAD_REQUEST","filters","Невдалось отримати унікальні значення",400);
   return {brands,volumes,categories,genders,price_range};
 }
+export const getFiltredParfumes = async(params)=>{
+  const filtredParfumes = await parfumes.getFiltredParfumes(params);
+  return filtredParfumes;
+}

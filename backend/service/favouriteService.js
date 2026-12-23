@@ -17,3 +17,7 @@ export const deleteFromFavourite = async (userId, parfumeId) => {
     if (!item) throw createError("BAD_REQUEST", "bad request", "Невдалось видалити з улбюленого", 400);
     return item;
 }
+export const clearFavouritesByUser = async (userId)=>{
+    const items = await favourites.clearFavouritesByUser(userId);
+    return items;
+}

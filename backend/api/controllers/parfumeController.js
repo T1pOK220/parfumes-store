@@ -4,7 +4,8 @@ import {
   getAllParfumes,
   updateParfume,
   getPafumeById,
-  getUniqueValue
+  getUniqueValue,
+  getFiltredParfumes
 } from "../../service/parfumeService.js";
 
 export const getAllParfumesController = async (req, res) => {
@@ -31,6 +32,7 @@ export const getParfumeController = async (req, res) => {
   res.status(200).json({parfume});
 }
 export const getFilterController = async (req,res)=>{
-  const filters = await getUniqueValue();
-  res.status(200).json({...filters});
+  console.log(req.query);
+  const filters = await getFiltredParfumes(req.query);
+  res.status(200).json({items:filters});
 }

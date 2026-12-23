@@ -1,0 +1,106 @@
+.parfume-image-container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: url("../../assets/card_background.jpg") no-repeat center center;
+    height: 100%;
+    width: 100%;
+}
+.parfume-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+    height: 100%;
+    max-height: 350px;
+    padding: var(--spacing-3);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+        background: url("../../assets/card_background.jpg") no-repeat center center;
+    cursor: pointer;
+}
+.parfume-image{
+    position: relative;
+    z-index: 2;
+    height: 73%;
+    width: 100%;
+    object-fit: contain;
+    overflow: hidden;
+}
+.product-reflection {
+    position: absolute;
+    top:52%;
+    height: 77%;
+    width: 100%;
+
+    object-fit: contain;
+
+    transform: scaleY(-1);
+
+    opacity: 0.8;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.5),
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.5),
+        transparent
+    );
+}
+.parfume-details{
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-2);
+    background-color: rgba(221, 220, 220, 0.5);
+    text-align: center;
+    padding: var(--spacing-2) var(--spacing-4);
+}
+.parfume-cart{
+    margin-left: auto;
+    background-color: var(--color-primary);
+    padding: var(--spacing-2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--spacing-5);
+}
+.parfume-info{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+.parfume-info h3{
+    font-size: 16px;
+
+}
+.parfume-info p{
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: var(--spacing-2);
+}
+.parfume-heart{
+    position: absolute;
+    z-index: 10;
+    top: var(--spacing-2);
+    right: var(--spacing-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}

@@ -4,22 +4,30 @@ class FavouritesRepository {
     }
 
     async getAllByUser(userId) {
-        const result = await this.db.query(
-            "SELECT * FROM favourites WHERE user_id = $1",
-            [userId]
-        );
-        return result.rows;
-    }
+    const result = await this.db.query(
+        `SELECT 
+            p.*,
+            f.id AS favorite_id,
+            f.created_at AS favorite_created_at
+         FROM parfumes AS p
+         INNER JOIN favourites AS f ON p.id = f.parfume_id
+         WHERE f.user_id = $1`,
+        [userId]
+    );
+
+    console.log(result.rows);
+    return result.rows;
+}
 
     async addToFavourite(userId, parfumeId) {
+        console.log("INSERT виконано")
         const result = await this.db.query(
             `INSERT INTO favourites (user_id, parfume_id)
              VALUES ($1, $2)
-             ON CONFLICT (user_id, parfume_id) DO NOTHING
              RETURNING *`,
             [userId, parfumeId]
         );
-        return result.rows[0] ?? null;
+        return result.rows ?? null;
     }
 
     async deleteFromFavourite(userId,perfumeId) {
@@ -28,6 +36,10 @@ class FavouritesRepository {
             [userId,perfumeId]
         );
         return result.rows[0] ?? null;
+    }
+    async clearFavouritesByUser(userId){
+        await this.db.query("DELETE FROM favourites WHERE user_id = $1",[userId]);
+        return []; 
     }
 }
 
