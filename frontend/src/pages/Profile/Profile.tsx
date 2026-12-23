@@ -18,7 +18,7 @@ function Profile (){
     const [nav,setNav]=useState<profileNavigation>("user_data");
     const {data:orders}=useOrders();
     const {data:user}=useUser();
-     const [showPassword,setShowPassword]= useState<Boolean>(false);
+     const [showPassword,setShowPassword]= useState<boolean>(false);
     const {mutateAsync:changeUser}=useUpdateUser()
 const { register, handleSubmit, reset } = useForm<
   UpdateUserInput,

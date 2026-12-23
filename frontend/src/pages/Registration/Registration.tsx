@@ -23,7 +23,7 @@ function Registration (){
          } = useForm<RegistrationFormData>({
          resolver: zodResolver(registrationSchema),
         });
-    const [showPassword,setShowPassword]= useState<Boolean>(false);
+    const [showPassword,setShowPassword]= useState<boolean>(false);
     const onSubmit = (data:RegistrationFormData)=>{
           mutate(data, {
       onError: (err) => {

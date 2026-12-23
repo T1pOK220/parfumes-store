@@ -3,13 +3,11 @@ import ParfumeItem from "../../components/ParfumeItem/ParfumeItem";
 import { useState } from "react";
 import ParfumeFilters from "../../components/ParfumeFilters/ParfumeFilters";
 import PageTitle from "../../components/PageTitle/PageTitle";
-import {useParfumes} from "../../hooks/useParfumes"
 import { type FilterSchema,defaultFilters } from "../../schemas/filter.schema";
 import { useMemo } from "react";
 import {useFilterParfume} from "../../hooks/useParfumes" 
 function Catalog (){
     const [sort, setSort] = useState("popular");
-    // const {data,isLoading}=useParfumes();
     const [filters, setFilters] = useState<FilterSchema>(defaultFilters);
     const { data,isLoading} = useFilterParfume(filters);
     const sortedPerfumes = useMemo(() => {

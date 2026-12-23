@@ -11,7 +11,7 @@ import {useLogin} from "../../hooks/useLogin"
 import { handleApiError } from "../../lib/handle-api-error";
 function Login (){
     const navigate = useNavigate();
-    const [showPassword,setShowPassword]= useState<Boolean>(false);
+    const [showPassword,setShowPassword]= useState<boolean>(false);
     const {
             register,
             handleSubmit,

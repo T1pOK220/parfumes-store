@@ -1,4 +1,3 @@
-import { parfumes } from "../Catalog/Catalog.types";
 import "./Search.css"
 import { Search } from "lucide-react";
 import zara from "../../assets/zara_vanila1.png"

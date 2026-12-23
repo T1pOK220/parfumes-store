@@ -1,7 +1,6 @@
-import { useState,useEffect } from "react";
+import { useState,useEffect, useCallback } from "react";
 import { AppContext } from "./app-context";
 import type { User } from "./app-context.types";
-import { useNavigate } from "react-router-dom";
 import {setUnauthorizedHandler,getToken} from "../api/axios"
 interface Props {
   children: React.ReactNode;
@@ -21,12 +20,12 @@ export function AppProvider({ children }: Props) {
         localStorage.setItem("isAuthorized","true");
     }else localStorage.removeItem("token");
   }
-  const logOut = ()=>{
+  const logOut = useCallback(()=>{
     setToken(null);
     setIsAuthorized(false);
     localStorage.removeItem("token");
     localStorage.removeItem("isAuthorized");
-  }
+  }, [setToken, setIsAuthorized])
   useEffect(() => {
   setUnauthorizedHandler(logOut);
   getToken(()=>token)
